@@ -1,38 +1,178 @@
-.App {
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f5f5f5;
+  padding: 40px 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.featured-badge::before {
+  content: '';
+  width: 20px;
+  height: 40px;
+  background-color: #db4444;
+  border-radius: 4px;
+}
+
+.featured-badge span {
+  color: #db4444;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #000;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.product-card {
+  background-color: #0d0d0d;
+  border-radius: 4px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  justify-content: flex-end;
+  min-height: 380px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.product-card.women img {
+  object-position: right center;
+}
+
+.product-content {
+  position: relative;
+  z-index: 2;
   color: white;
+  align-self: flex-start;
 }
 
-.App-link {
-  color: #61dafb;
+.product-card.women .product-content {
+  max-width: 100%;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.product-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.product-description {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  color: #fafafa;
+}
+
+.shop-now {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  border-bottom: 1px solid white;
+  display: inline-block;
+  padding-bottom: 4px;
+  transition: opacity 0.3s;
+}
+
+.shop-now:hover {
+  opacity: 0.8;
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.small-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.small-grid .product-card {
+  min-height: 170px;
+}
+
+@media (max-width: 968px) {
+  .grid {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  .product-card {
+    min-height: 350px;
+  }
+
+  .small-grid .product-card {
+    min-height: 160px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .small-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card.women .product-content {
+    max-width: 100%;
+  }
+
+  .product-card.women img {
+    opacity: 0.7;
+  }
+
+  body {
+    padding: 20px 16px;
+  }
+
+  .small-grid .product-card {
+    min-height: 150px;
   }
 }
